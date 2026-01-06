@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Defence OSINT Intelligence Assistant",
+  "version": "1.0",
+  "description": "Extracts defence-related intelligence from articles.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

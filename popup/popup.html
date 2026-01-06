@@ -1,0 +1,71 @@
+<!--
+  DEFENCE OSINT EXTENSION POPUP
+  This HTML file creates the user interface for the extension popup
+  It displays threat analysis results including level, score, summary, entities, and indicators
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    /* Popup container styling */
+    body { font-family: Arial; width: 320px; background: #f4f6f8; padding: 10px; }
+    
+    /* Card layout for organized sections */
+    .card { background: white; border-radius: 10px; padding: 12px 15px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); border: 1px solid #eaeaea; }
+    
+    /* Threat level badge styling */
+    .level { font-size: 14px; font-weight: bold; padding: 4px 8px; border-radius: 6px; display: inline-block; color: white; }
+    .HIGH { background: #d32f2f; }    /* Red for high threat */
+    .MEDIUM { background: #f9a825; }  /* Yellow for medium threat */
+    .LOW { background: #388e3c; }    /* Green for low threat */
+    
+    /* Entity display styling */
+    .entities { display: flex; flex-wrap: wrap; }
+    
+    /* Table styling for indicators */
+    table { width: 100%; font-size: 12px; border-collapse: collapse; margin-top: 4px; }
+    th, td { padding: 4px; border-bottom: 1px solid #ddd; text-align: left; }
+    th { background: #f1f1f1; }
+    
+    /* Summary text styling */
+    .summary { font-size: 13px; line-height: 1.5; color: #444; padding: 2px 0; }
+    
+    /* Section header styling */
+    h4 { margin: 0 0 6px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- THREAT LEVEL AND SCORE SECTION -->
+  <div class="card">
+    <div id="levelBadge"></div>
+    <div><b>Threat Score:</b> <span id="score">-</span></div>
+  </div>
+
+  <!-- INTELLIGENCE SUMMARY SECTION -->
+  <div class="card">
+    <h4>Intelligence Summary</h4>
+    <div class="summary" id="summary">Analysis not available. Reload page.</div>
+  </div>
+
+  <!-- DETECTED STRATEGIC ENTITIES SECTION -->
+  <div class="card">
+    <h4>Detected Strategic Entities</h4>
+    <div class="entities" id="entities"></div>
+  </div>
+
+  <!-- THREAT INDICATORS SECTION -->
+  <div class="card">
+    <h4>Explainable Threat Indicators</h4>
+    <table>
+      <thead>
+        <tr><th>Keyword</th><th>Weight</th></tr>
+      </thead>
+      <tbody id="indicators"></tbody>
+    </table>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
